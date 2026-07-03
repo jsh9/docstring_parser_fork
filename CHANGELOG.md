@@ -1,3 +1,7 @@
+# (Fork) 0.0.16 (2026-07-03)
+
+- Numpydoc: Preserve the raw type declaration for parameters and attributes
+
 # (Fork) 0.0.15 (2026-06-30)
 
 - Just absorbing upstream 0.18
