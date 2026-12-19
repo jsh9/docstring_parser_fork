@@ -11,6 +11,21 @@ from docstring_parser.rest_attr_parser import Attribute, parse_attributes
     "docstring, expected_attributes, expected_lines_with_attributes",
     [
         (
+            ".. attribute:: name\n    :type: str\n\n    Pet name.\n"
+            ".. attribute :: age\n:param owner: Owner.",
+            [
+                Attribute(name="name", type="str", description="Pet name."),
+                Attribute(name="age"),
+            ],
+            [0, 1, 3, 4],
+        ),
+        (".. attribute::\tname", [Attribute(name="name")], [0]),
+        (
+            ".. attribute::name\n.. attribute::: name\n.. attributes:: name",
+            [],
+            [],
+        ),
+        (
             "",
             [],
             [],

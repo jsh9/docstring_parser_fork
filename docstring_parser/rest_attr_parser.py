@@ -3,6 +3,12 @@
 from dataclasses import dataclass
 from typing import List, Optional, Tuple
 
+_ATTRIBUTE_DIRECTIVES = (
+    ".. attribute:: ",
+    ".. attribute::\t",
+    ".. attribute ::",
+)
+
 
 @dataclass
 class Attribute:
@@ -27,7 +33,7 @@ def parse_attributes(docstring: str) -> Tuple[List[Attribute], List[int]]:
     for i, line in enumerate(lines):
         stripped_line = line.strip()
 
-        if stripped_line.startswith(".. attribute ::"):
+        if stripped_line.startswith(_ATTRIBUTE_DIRECTIVES):
             if current_attr_lines:
                 attrs, line_nums_with_actual_attr = parse_attribute_block(
                     current_attr_lines, current_attr_line_nums
@@ -97,8 +103,8 @@ def parse_attribute_block(
         stripped_line = line.strip()
         current_indent_level = len(line) - len(line.lstrip())
 
-        if stripped_line.startswith(".. attribute ::"):
-            name = stripped_line[len(".. attribute ::") :].strip()
+        if stripped_line.startswith(_ATTRIBUTE_DIRECTIVES):
+            name = stripped_line.partition("::")[2].strip()
             lines_with_actual_attr.append(line)
             line_nums_with_actual_attr.append(j)
         elif stripped_line.startswith(":type:"):
